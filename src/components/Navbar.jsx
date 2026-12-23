@@ -22,9 +22,6 @@ export default function Navbar() {
           <a href="#menu" className="hover:text-[#A63A17] transition-colors">
             Cafe Menu
           </a>
-          <a href="#reviews" className="hover:text-[#A63A17] transition-colors">
-            Guests
-          </a>
         </nav>
 
         <a

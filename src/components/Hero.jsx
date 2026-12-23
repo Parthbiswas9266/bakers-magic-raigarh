@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Sparkles, UtensilsCrossed } from 'lucide-react'
+import { UtensilsCrossed } from 'lucide-react'
 
 export default function Hero() {
   const [mouse, setMouse] = useState({ x: 0, y: 0 })
@@ -16,7 +16,7 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="top" className="relative pt-10 pb-20 md:pt-14 md:pb-28 overflow-hidden">
+    <section id="top" className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden">
       <div className="max-w-6xl mx-auto px-5 relative">
         <svg
           viewBox="0 0 1200 220"
@@ -37,10 +37,6 @@ export default function Hero() {
           transition={{ duration: 0.7 }}
           className="text-center relative z-10"
         >
-          <p className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 border border-[#3D2118]/10 text-xs font-semibold uppercase tracking-widest text-[#A63A17] mb-5 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5" />
-            Bakery, Gifts & Cafe • Raigarh
-          </p>
           <h1 className="font-display font-bold text-5xl sm:text-6xl md:text-8xl leading-[0.98] tracking-tight text-[#3D2118]">
             An Elevated{' '}
             <span className="text-[#A63A17] inline-block hover:scale-105 transition-transform">
