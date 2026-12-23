@@ -1,4 +1,4 @@
-# Baker's Magick — Bakery, Custom Cakes & Cafe
+# Baker's Magick - Bakery, Custom Cakes & Cafe
 
 A modern, single-page showcase website for **Baker's Magick**, a pure-veg bakery, custom cake shop, gift studio, and cafe in **Raigarh, Chhattisgarh**.
 
