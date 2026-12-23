@@ -1,85 +1,47 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { CAFE_MENU_CATEGORIES } from '../data/bakeryData'
+import TiltCard from './TiltCard'
+import { SIGNATURE_CAKES } from '../data/bakeryData'
 
-export default function CafeMenuSection() {
-  const [activeId, setActiveId] = useState(CAFE_MENU_CATEGORIES[0].id)
-  const activeCategory = CAFE_MENU_CATEGORIES.find((c) => c.id === activeId)
-  const isTwoColumns = activeCategory.sections.length === 2
-
+export default function CakesSection() {
   return (
-    <section id="menu" className="py-16 md:py-24">
+    <section id="cakes" className="py-20 md:py-28 scroll-mt-20">
       <div className="max-w-6xl mx-auto px-5">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#A63A17]">
-            More Than a Bakery
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <p className="text-sm sm:text-base text-[#3D2118]/75 max-w-sm leading-relaxed">
+            Hover over any card to feel the 3D tilt. Visit our Raigarh counter to explore daily
+            fresh cakes, pastries, and curated gift hampers.
           </p>
-          <h2 className="font-display font-bold text-4xl sm:text-5xl mt-2 text-[#3D2118]">
-            The Full Cafe Menu
+          <h2 className="font-display font-bold text-4xl sm:text-5xl text-right leading-none">
+            Cakes &
+            <br />
+            <span className="text-[#A63A17]">Sweet Gifts</span>
           </h2>
-          <p className="text-sm sm:text-base text-[#3D2118]/75 mt-3">
-            From tandoor platters and creamy pastas to thick shakes and specialty coffee—explore
-            what's cooking at our Raigarh cafe.
-          </p>
         </div>
 
-        {/* Category Tabs */}
-        <div className="flex flex-wrap justify-center gap-2.5 mb-10">
-          {CAFE_MENU_CATEGORIES.map((cat) => {
-            const isActive = cat.id === activeId
-            return (
-              <button
-                key={cat.id}
-                onClick={() => setActiveId(cat.id)}
-                className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer ${
-                  isActive
-                    ? 'bg-[#A63A17] text-white shadow-md scale-105'
-                    : 'bg-white text-[#3D2118] border border-[#3D2118]/10 hover:border-[#A63A17]/40'
-                }`}
-              >
-                {cat.title}
-              </button>
-            )
-          })}
-        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {SIGNATURE_CAKES.map((cake) => (
+            <TiltCard key={cake.id} className={cake.featured ? 'lg:-translate-y-4' : ''}>
+              <div className="bg-white rounded-3xl p-4 shadow-[0_18px_40px_-18px_rgba(61,33,24,0.22)] border border-[#3D2118]/5 h-full flex flex-col">
+                <div className="relative rounded-2xl overflow-hidden h-60">
+                  <img
+                    src={cake.image}
+                    alt={cake.name}
+                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                  />
+                  <span className="absolute top-3 left-3 bg-[#A63A17] text-white font-display font-semibold text-xs px-3.5 py-1.5 rounded-full shadow-md">
+                    {cake.tag}
+                  </span>
+                </div>
 
-        {/* Active Menu Grid */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeCategory.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
-            className={`grid gap-6 ${
-              isTwoColumns
-                ? 'md:grid-cols-2 max-w-4xl mx-auto'
-                : 'md:grid-cols-2 lg:grid-cols-3'
-            }`}
-          >
-            {activeCategory.sections.map((section) => (
-              <div
-                key={section.name}
-                className="bg-white rounded-3xl p-6 shadow-md border border-[#3D2118]/5 hover:shadow-xl transition-shadow"
-              >
-                <h3 className="font-display font-bold text-xl text-[#A63A17] mb-4 pb-2 border-b border-[#3D2118]/10">
-                  {section.name}
-                </h3>
-                <ul className="space-y-2.5">
-                  {section.items.map((item) => (
-                    <li
-                      key={item}
-                      className="text-sm font-medium text-[#3D2118]/85 flex items-center gap-2.5"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#A63A17]/60 shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <div className="pt-4 px-1 flex-1 flex flex-col">
+                  <h3 className="font-display font-bold text-xl text-[#3D2118]">{cake.name}</h3>
+                  <p className="text-sm text-[#3D2118]/70 mt-2 leading-relaxed flex-1">
+                    {cake.desc}
+                  </p>
+                </div>
               </div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+            </TiltCard>
+          ))}
+        </div>
       </div>
     </section>
   )

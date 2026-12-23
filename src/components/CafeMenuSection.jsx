@@ -5,9 +5,10 @@ import { CAFE_MENU_CATEGORIES } from '../data/bakeryData'
 export default function CafeMenuSection() {
   const [activeId, setActiveId] = useState(CAFE_MENU_CATEGORIES[0].id)
   const activeCategory = CAFE_MENU_CATEGORIES.find((c) => c.id === activeId)
+  const isTwoColumns = activeCategory.sections.length === 2
 
   return (
-    <section id="menu" className="py-16 md:py-24">
+    <section id="menu" className="py-16 md:py-24 scroll-mt-20">
       <div className="max-w-6xl mx-auto px-5">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <p className="text-xs font-bold uppercase tracking-widest text-[#A63A17]">
@@ -50,7 +51,11 @@ export default function CafeMenuSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+            className={`grid gap-6 ${
+              isTwoColumns
+                ? 'md:grid-cols-2 max-w-4xl mx-auto'
+                : 'md:grid-cols-2 lg:grid-cols-3'
+            }`}
           >
             {activeCategory.sections.map((section) => (
               <div

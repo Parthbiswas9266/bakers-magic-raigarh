@@ -53,3 +53,71 @@ body {
 .preserve-3d {
   transform-style: preserve-3d;
 }
+
+
+
+
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-cream: #F6F1EA;
+  --color-espresso: #3D2118;
+  --color-caramel: #A63A17;
+  --color-blush: #E7D5D2;
+  --color-cocoa: #2B1711;
+}
+
+/* Hide scrollbar for Chrome, Safari, Edge, and Firefox while keeping scroll active */
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: #F6F1EA;
+  color: #3D2118;
+  overflow-x: hidden;
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;             /* Chrome, Safari, Opera */
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle dot pattern like the reference background */
+.bg-dots {
+  background-image: radial-gradient(rgba(61, 33, 24, 0.08) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+/* Scalloped sticker badge */
+.sticker-badge {
+  border-radius: 38% 62% 55% 45% / 48% 42% 58% 52%;
+}
+
+/* Slow ambient float */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
