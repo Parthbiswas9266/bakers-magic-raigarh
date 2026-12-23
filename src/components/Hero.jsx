@@ -1,6 +1,16 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { UtensilsCrossed } from 'lucide-react'
+import InteractiveDots from './InteractiveDots'
+
+const FLOATING_CHIPS = [
+  { size: 'w-4 h-4', pos: 'top-8 -left-10 sm:-left-16', color: 'bg-[#3D2118]', depth: 26, rotate: 20 },
+  { size: 'w-3 h-3', pos: 'top-24 -right-8 sm:-right-14', color: 'bg-[#A63A17]', depth: -22, rotate: 45 },
+  { size: 'w-5 h-3.5', pos: 'bottom-28 -left-12 sm:-left-20', color: 'bg-[#6F3B27]', depth: -30, rotate: -18 },
+  { size: 'w-4 h-4', pos: 'bottom-14 -right-10 sm:-right-16', color: 'bg-[#3D2118]', depth: 28, rotate: 35 },
+  { size: 'w-2.5 h-2.5', pos: '-top-6 left-16', color: 'bg-[#C98D68]', depth: -18, rotate: 12 },
+  { size: 'w-3.5 h-2.5', pos: '-bottom-6 right-16', color: 'bg-[#A63A17]/80', depth: 22, rotate: -30 },
+]
 
 export default function Hero() {
   const [mouse, setMouse] = useState({ x: 0, y: 0 })
@@ -16,8 +26,15 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="top" className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-5 relative">
+    <section
+      id="top"
+      className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden bg-[#F6F1EA]"
+    >
+      {/* Mouse-reactive dot grid background */}
+      <InteractiveDots />
+
+      <div className="max-w-6xl mx-auto px-5 relative z-10">
+        {/* Decorative curved ribbon behind hero */}
         <svg
           viewBox="0 0 1200 220"
           className="pointer-events-none absolute top-1/2 -left-10 w-[115%] -translate-y-1/2 opacity-30"
@@ -68,6 +85,20 @@ export default function Hero() {
           </motion.div>
 
           <div className="md:col-span-6 flex justify-center relative order-1 md:order-2">
+            {/* Floating parallax chips around the cake */}
+            {FLOATING_CHIPS.map((chip, idx) => (
+              <div
+                key={idx}
+                style={{
+                  transform: `translate3d(${mouse.x * chip.depth}px, ${
+                    mouse.y * chip.depth
+                  }px, 0) rotate(${chip.rotate}deg)`,
+                  transition: 'transform 0.18s ease-out',
+                }}
+                className={`pointer-events-none absolute ${chip.pos} ${chip.size} ${chip.color} rounded-full shadow-md opacity-80 hidden sm:block`}
+              />
+            ))}
+
             <div
               style={{
                 transform: `perspective(1200px) rotateY(${mouse.x * 10}deg) rotateX(${
