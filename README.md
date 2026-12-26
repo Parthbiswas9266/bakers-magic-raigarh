@@ -2,7 +2,7 @@
 
 A modern, single-page showcase website for **Baker's Magick**, a pure-veg bakery, custom cake shop, gift studio, and cafe in **Raigarh, Chhattisgarh**.
 
-**Live Site:** [bakersmagic.vercel.app](https://bakersmagic.vercel.app/)
+**Live Site:** [bakersmagic.vercel.app](https://bakersmagick.vercel.app/)
 
 ---
 
@@ -24,7 +24,7 @@ A modern, single-page showcase website for **Baker's Magick**, a pure-veg bakery
 - **Hosting & CI/CD:** Vercel (connected to GitHub)
 - **Branch Strategy:**
   - `main` — working branch (auto-deploys to Vercel Preview URLs)
-  - `production` — live branch (serves `https://bakersmagic.vercel.app`)
+  - `production` — live branch (serves `https://bakersmagick.vercel.app`)
 
 ---
 
