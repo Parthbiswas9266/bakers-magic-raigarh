@@ -35,7 +35,7 @@ export default function Footer() {
 
       <div className="max-w-6xl mx-auto px-5 pt-6 pb-12">
         <div className="font-display font-bold text-[11vw] md:text-[105px] leading-none text-[#A63A17]/85 text-center select-none tracking-tight">
-          baker's magick
+          Baker's Magick
         </div>
 
         <div className="mt-10 pt-8 border-t border-[#F6F1EA]/10 flex flex-col md:flex-row items-center justify-between gap-6">

@@ -9,7 +9,7 @@ export default function Navbar() {
           className="font-display text-2xl font-bold text-[#A63A17] tracking-tight flex items-center gap-2"
         >
           <CakeSlice className="w-6 h-6" />
-          baker's magick
+          Baker's Magick
         </a>
 
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#3D2118]/85">
