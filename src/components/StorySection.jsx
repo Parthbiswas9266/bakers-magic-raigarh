@@ -46,7 +46,7 @@ export default function StorySection() {
             the Ordinary
           </h2>
           <p className="mt-6 text-[#F6F1EA]/90 text-base sm:text-lg leading-relaxed max-w-xl">
-            Every cake at Bakers Magic is layered with real buttercream, premium cocoa, and
+            Every cake at Baker's Magick is layered with real buttercream, premium cocoa, and
             freshly whipped cream. Whether you need a show-stopping wedding tier, a quick
             birthday surprise in Raigarh, or a warm pastry with evening coffee, we bake it to
             remember.
