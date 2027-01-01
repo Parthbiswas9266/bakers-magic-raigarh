@@ -76,7 +76,7 @@ export default function Hero() {
             </p>
             <p className="text-sm text-[#3D2118]/75 mt-1 leading-relaxed">
               Handcrafted celebration cakes, gift hampers, Indian & Asian dining, pasta,
-              coffee, and thick shakes—all under one roof in Raigarh.
+              coffee, and thick shakes - all under one roof in Raigarh.
             </p>
             <div className="mt-4 flex items-center justify-center md:justify-start gap-2 text-xs font-semibold text-[#A63A17]">
               <UtensilsCrossed className="w-4 h-4" />
@@ -129,10 +129,6 @@ export default function Hero() {
           </div>
 
           <div className="md:col-span-3 hidden md:flex flex-col items-end gap-3 order-3">
-            <div className="bg-white/90 backdrop-blur px-4 py-3 rounded-2xl shadow-md border border-[#3D2118]/5 text-right hover:-translate-y-1 transition-transform">
-              <p className="font-display text-2xl font-bold text-[#A63A17]">100%</p>
-              <p className="text-xs text-[#3D2118]/70">Pure veg kitchen</p>
-            </div>
             <div className="bg-white/90 backdrop-blur px-4 py-3 rounded-2xl shadow-md border border-[#3D2118]/5 text-right hover:-translate-y-1 transition-transform">
               <p className="font-display text-2xl font-bold text-[#3D2118]">Eggless</p>
               <p className="text-xs text-[#3D2118]/70">Fresh cakes & pastries</p>

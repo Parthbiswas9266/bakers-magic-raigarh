@@ -18,7 +18,7 @@ export default function CafeMenuSection() {
             The Full Cafe Menu
           </h2>
           <p className="text-sm sm:text-base text-[#3D2118]/75 mt-3">
-            From tandoor platters and creamy pastas to thick shakes and specialty coffee—explore
+            From tandoor platters and creamy pastas to thick shakes and specialty coffee - explore
             what's cooking at our Raigarh cafe.
           </p>
         </div>

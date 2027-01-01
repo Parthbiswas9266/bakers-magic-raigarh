@@ -72,7 +72,7 @@ export default function Footer() {
           </div>
 
           <p className="text-xs text-[#F6F1EA]/50">
-            © {new Date().getFullYear()} Baker's Magick, Raigarh.
+            © 2026 Baker's Magick, Raigarh.
           </p>
         </div>
       </div>
